@@ -1,0 +1,587 @@
+@font-face {
+  font-family: Marker;
+  src: url(permanent-marker-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: Archivo;
+  src: url(archivo-black-latin-400-normal.woff2);
+}
+:root {
+  color-scheme: dark;
+  --wine: #47def5;
+  --line: #303035;
+  --gold: #ffda30;
+  --surface: #141417;
+  --ink: #0c0c0e;
+  --muted: #bcbcc4;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+body {
+  background: var(--ink);
+  color: #faf9f6;
+}
+main {
+  overflow: clip;
+}
+.hero {
+  isolation: isolate;
+}
+nav a {
+  position: relative;
+  color: #dedde2;
+}
+nav a:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -7px;
+  height: 2px;
+  background: var(--wine);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.24s var(--ease);
+}
+nav a:hover {
+  color: white;
+  text-decoration: none !important;
+}
+nav a:hover:after,
+nav a:focus-visible:after {
+  transform: scaleX(1);
+}
+.logo {
+  mix-blend-mode: normal;
+  object-fit: contain;
+  width: 130px;
+}
+.btn {
+  background: var(--wine);
+  color: #070810;
+  font-weight: 750;
+  transition:
+    background-color 0.25s,
+    transform 0.25s var(--ease),
+    border-color 0.25s;
+}
+.actions .btn:hover {
+  background: white;
+}
+.btn[aria-haspopup="dialog"] {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border: 1px solid transparent;
+  color: white;
+  padding-right: 72px;
+  transform: none;
+}
+.btn[aria-haspopup="dialog"]::before,
+.btn[aria-haspopup="dialog"]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.btn[aria-haspopup="dialog"]::before {
+  z-index: -2;
+  inset: -50% -13%;
+  background: url(paint.png) center/100% 100% no-repeat;
+  opacity: 0;
+  transform: scale(.74, .45);
+  transition: opacity .18s, transform .35s var(--ease);
+}
+.btn[aria-haspopup="dialog"]::after {
+  z-index: -1;
+  inset: -1px;
+  border: 1px solid #55555c;
+  border-radius: inherit;
+  background: #050506;
+}
+.btn[aria-haspopup="dialog"]:is(:hover,:focus-visible)::before {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn[aria-haspopup="dialog"]:is(:hover,:focus-visible) {
+    transform: rotate(-3deg) scale(1.055);
+  }
+}
+/* El pincel se recorta directamente del logotipo de Nacho. */
+.brush {
+  pointer-events: none;
+  mix-blend-mode: screen;
+  position: absolute;
+  width: 66px;
+  height: 50px;
+  right: 0;
+  bottom: -3px;
+  background: url(logo.png) -49px -43px/150px auto no-repeat;
+  clip-path: polygon(
+    52% 0,
+    63% 0,
+    62% 38%,
+    75% 41%,
+    80% 49%,
+    100% 58%,
+    100% 100%,
+    0 100%,
+    0 57%,
+    26% 51%,
+    34% 50%,
+    47% 46%
+  );
+  transition: transform 0.32s var(--ease);
+  transform-origin: 50% 80%;
+}
+header .btn svg,
+#order svg {
+  color: var(--wine);
+}
+small {
+  letter-spacing: 0.15em;
+  font-size: 12px;
+}
+small:before {
+  width: 24px;
+  height: 2px;
+}
+h1 {
+  font:
+    400 min(6.5vw, 94px)/1 Archivo,
+    sans-serif;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+}
+em {
+  display: inline-block;
+  text-transform: none;
+  font:
+    400 1em/1.15 Marker,
+    cursive;
+  color: var(--gold);
+  transform: rotate(-4deg);
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+h1 {
+  margin: 24px 0 36px;
+}
+h1 em:after {
+  content: "";
+  position: absolute;
+  bottom: -10%;
+  left: 6%;
+  width: 88%;
+  height: 14%;
+  background: #ff228a;
+  clip-path: polygon(
+    0 34%,
+    32% 0,
+    95% 28%,
+    84% 40%,
+    100% 64%,
+    78% 57%,
+    93% 88%,
+    46% 52%,
+    3% 81%,
+    11% 58%
+  );
+}
+p,
+.ship {
+  color: var(--muted);
+}
+.copy p {
+  max-width: 430px;
+  text-wrap: pretty;
+}
+.ship svg {
+  color: var(--wine);
+}
+.copy {
+  z-index: 1;
+}
+.gallery {
+  isolation: isolate;
+  aspect-ratio: 0.92;
+}
+.gallery:before {
+  content: "";
+  position: absolute;
+  inset: -9% -24% -2%;
+  background: url(paint.png) center/100% 100% no-repeat;
+  z-index: -1;
+  pointer-events: none;
+}
+.seal {
+  display: none;
+}
+#photo,
+.previous-photo {
+  width: 79%;
+  height: 87%;
+  left: 10%;
+  top: 1%;
+  border-radius: 3px;
+  transform: rotate(3deg);
+  box-shadow:
+    0 14px 34px #0009,
+    0 0 0 5px #faf9f6;
+}
+.controls {
+  bottom: -3%;
+  background: none;
+  padding: 0 7%;
+  gap: 8px;
+  font-size: 13px;
+}
+.controls button {
+  background: var(--ink);
+  width: 39px;
+  height: 39px;
+  border-color: #ffffff70;
+  transition:
+    background 0.22s,
+    color 0.22s;
+}
+#count {
+  font-variant-numeric: tabular-nums;
+  color: var(--wine);
+  white-space: nowrap;
+}
+#caption {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-left: 12px;
+  border-left: 1px solid #ffffff60;
+  margin-left: 4px;
+}
+#pause {
+  margin-left: auto;
+  border: 0;
+}
+#prev {
+  margin-left: 0;
+}
+.controls button:hover {
+  color: black;
+}
+#catalogo,
+dialog,
+footer {
+  background: var(--surface);
+}
+#catalogo {
+  border-block: 1px solid var(--line);
+}
+h2 {
+  font:
+    700 clamp(33px, 3.6vw, 54px)/1.07 DM,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+h3 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+#materials button,
+select {
+  border-radius: 8px;
+  border-color: #46464c;
+  background: #1d1d21;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+#materials button:hover,
+select:hover {
+  border-color: var(--wine);
+}
+output {
+  font-size: 21px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+#order {
+  margin-top: 28px;
+}
+#materials [aria-pressed="true"] {
+  background: #122b35;
+}
+#pedido {
+  border-top: 1px solid var(--line);
+}
+#pedido h3 span {
+  font: 400 24px Marker;
+  color: var(--gold);
+  margin-right: 14px;
+}
+#pedido p {
+  margin: 0;
+}
+#galeria {
+  padding: 70px 0 80px;
+}
+#works {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+#works button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 4/5;
+  background: var(--surface);
+  text-align: left;
+}
+#works img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+#works span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 70px 20px 22px;
+  background: linear-gradient(transparent, #04040af2);
+  font-weight: 700;
+  font-size: 20px;
+}
+#works b,
+#viewer .row button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #fff9;
+}
+#works b {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  background: #10101a99;
+}
+#works button:hover img {
+  transform: scale(1.05);
+}
+#works button:hover b,
+#viewer .row button:hover {
+  color: black;
+  background: var(--wine);
+}
+body:has(#viewer[open]) {
+  overflow: hidden;
+}
+#viewer {
+  padding: 0;
+  width: min(94vw, 620px);
+  overflow: hidden;
+  background: #111119;
+}
+#viewer form button {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: #080811cc;
+  border-radius: 50%;
+  height: 36px;
+  z-index: 1;
+}
+.stage {
+  position: relative;
+  height: min(71dvh, 790px);
+  background: #050508;
+  overflow: hidden;
+}
+.stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  touch-action: pan-y;
+}
+#viewer .row {
+  padding: 14px;
+  text-align: center;
+}
+#viewer a {
+  display: inline;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--wine);
+}
+#viewer a[hidden] {
+  display: none;
+}
+#back {
+  transform: rotate(180deg);
+}
+@media (max-width: 1050px) {
+  nav {
+    gap: 15px;
+  }
+  #works span {
+    font-size: 16px;
+    padding: 55px 12px 20px;
+  }
+  #works b {
+    width: 30px;
+    height: 30px;
+    right: 10px;
+  }
+}
+@media (max-width: 760px) {
+  #works {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  #works b {
+    top: 8px;
+    right: 8px;
+  }
+  #works span {
+    font-size: 14px;
+    padding: 36px 9px 12px;
+  }
+  #galeria {
+    padding: 42px 0;
+  }
+  header .btn[aria-haspopup="dialog"] {
+    padding-right: 54px;
+  }
+  header .brush {
+    transform: scale(0.77);
+    right: -7px;
+  }
+  header .btn[aria-haspopup="dialog"]::before {
+    inset: -44% -10%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  :before,
+  :after {
+    transition: none !important;
+  }
+  #pause {
+    display: none;
+  }
+  #prev {
+    margin-left: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: appear 0.24s var(--ease);
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+@media (max-width: 1100px) {
+  #caption {
+    display: none;
+  }
+  #works b {
+    top: 10px;
+    bottom: auto;
+  }
+  .gallery:before {
+    bottom: 3%;
+  }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  header .wrap {
+    height: 82px;
+  }
+  header .btn {
+    margin-left: auto;
+  }
+  .logo {
+    width: 105px;
+  }
+  #menu {
+    display: flex;
+    margin-left: 24px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    inset: 82px 0 auto;
+    background: var(--surface);
+    padding: 24px;
+    z-index: 2;
+    justify-content: space-evenly;
+  }
+  nav.open {
+    display: flex;
+  }
+  .copy p {
+    width: 86%;
+  }
+  .actions {
+    gap: 18px;
+  }
+  .gallery {
+    aspect-ratio: 0.82;
+  }
+  .controls {
+    bottom: -6%;
+  }
+}
+@media (max-width: 760px) {
+  nav {
+    background: var(--surface);
+  }
+  .logo {
+    width: 88px;
+  }
+  h1 {
+    font-size: min(13vw, 78px);
+    margin: 18px 0 26px;
+  }
+  .hero {
+    gap: 46px;
+    padding-bottom: 52px;
+  }
+  .gallery {
+    width: 92%;
+    margin: auto;
+    aspect-ratio: 0.84;
+  }
+  .controls {
+    bottom: -6%;
+    padding: 0 3%;
+  }
+  #order {
+    padding-left: 16px;
+    gap: 8px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .logo {
+    width: 72px;
+  }
+  #menu {
+    margin-left: 10px;
+  }
+  header .btn {
+    font-size: 13px;
+    padding-left: 10px;
+  }
+  output {
+    font-size: 16px;
+  }
+}

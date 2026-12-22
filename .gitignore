@@ -1,0 +1,17 @@
+# Material local y capturas
+/*
+!/.gitignore
+!/README.md
+!/compose.yaml
+!/publish.ps1
+!/web/
+!/assets/
+/assets/*
+!/assets/*.jpeg
+!/assets/25.mp4
+!/assets/26.mp4
+/assets/2.jpeg
+/assets/3.jpeg
+/assets/21.jpeg
+/assets/tamanios_precios_*.jpeg
+
